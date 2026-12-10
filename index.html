@@ -113,14 +113,12 @@ f.addEventListener('submit', async e => {
   if (f._honey.value) return show("You're on the list. We'll be in touch before launch.", true);
   go.disabled = true; go.textContent = 'Joining…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/veyoaura@gmail.com', {
-      method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({email, instagram: '@' + ig, instagram_profile: 'https://instagram.com/' + ig, signed_up: new Date().toISOString(),
-        _subject: 'New VEYOAURA waitlist sign-up: @' + ig, _template: 'table', _replyto: email})
+    // Google Form "VEYOAURA waitlist" owned by veyoaura@gmail.com (responses tab / linked Sheet)
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc5A_T33Ohjmc_Eyk00qLOA6HQS6j2GXNvvf2guXqXvQbB3KQ/formResponse', {
+      method: 'POST', mode: 'no-cors',
+      body: new URLSearchParams({'entry.1585167715': email, 'entry.1329607398': '@' + ig})
     });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok && String(d.success) === 'true') { f.reset(); show("You're on the list! We'll email you before launch.", true); go.textContent = 'Joined ✓'; return; }
-    throw new Error(d.message || 'failed');
+    f.reset(); show("You're on the list! We'll email you before launch.", true); go.textContent = 'Joined ✓'; return;
   } catch (err) {
     show('Something went wrong. Please try again in a moment.');
   }
